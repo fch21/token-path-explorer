@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+node_modules/
+frontend/dist/
+.claude/
+.vscode/
+.idea/
+.DS_Store
