@@ -11,8 +11,8 @@ logger = logging.getLogger(__name__)
 _client = OpenAI(api_key=OPENAI_API_KEY)
 
 SYSTEM_PROMPT = (
-    "Complete the answer. Write only the continuation, do not repeat "
-    "what is already written. Plain text, no markdown."
+    "Answer concisely in up to 50 words. Write only the continuation, "
+    "do not repeat what is already written. Plain text, no markdown."
 )
 
 
@@ -32,7 +32,8 @@ def generate_full_response(
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_content},
         ],
-        max_tokens=50,
+        max_completion_tokens=100,
+        temperature=0,
         logprobs=True,
         top_logprobs=top_n,
     )

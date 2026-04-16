@@ -1,14 +1,49 @@
+/* Theme variables */
+.app {
+  --bg: #111111;
+  --bg-surface: #1a1a1a;
+  --bg-hover: #2a2a2a;
+  --border: #222222;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #666666;
+  --text-path: #cbd5e1;
+  --canvas-bg: #111111;
+  --node-alt-fill: #2a2a2a;
+  --node-alt-stroke: #555555;
+  --node-alt-text: #cccccc;
+  --node-chosen-text: #ffffff;
+  --link-alt: #333333;
+}
+
+.app.light {
+  --bg: #f5f5f5;
+  --bg-surface: #ffffff;
+  --bg-hover: #e8e8e8;
+  --border: #d0d0d0;
+  --text: #1a1a1a;
+  --text-muted: #666666;
+  --text-dim: #999999;
+  --text-path: #333333;
+  --canvas-bg: #f5f5f5;
+  --node-alt-fill: #e0e0e0;
+  --node-alt-stroke: #aaaaaa;
+  --node-alt-text: #333333;
+  --node-chosen-text: #ffffff;
+  --link-alt: #cccccc;
+}
+
 .app {
   display: flex;
   height: 100vh;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--bg);
+  color: var(--text);
   font-family: "Inter", system-ui, sans-serif;
 }
 
 .sidebar {
   padding: 24px;
-  border-right: 1px solid #1e293b;
+  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -30,15 +65,46 @@
 .title {
   font-size: 20px;
   font-weight: 700;
-  color: #f8fafc;
   margin: 0;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.theme-toggle {
+  background: var(--bg-hover);
+  border: 1px solid var(--text-muted);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--border);
+  border-color: var(--text);
 }
 
 .subtitle {
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--text-muted);
   line-height: 1.5;
   margin: 0;
+}
+
+.model-badge {
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--bg-surface);
+  border-radius: 4px;
+  padding: 3px 8px;
+  align-self: flex-start;
 }
 
 .graph-container {
@@ -51,7 +117,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #475569;
+  color: var(--text-muted);
   font-size: 16px;
 }
 
@@ -64,10 +130,10 @@
 }
 
 .prompt-input textarea {
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  color: #e2e8f0;
+  color: var(--text);
   padding: 10px 12px;
   font-size: 13px;
   font-family: inherit;
@@ -82,17 +148,6 @@
 .controls-row {
   display: flex;
   gap: 8px;
-}
-
-.controls-row select {
-  flex: 1;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 6px;
-  color: #e2e8f0;
-  padding: 6px 8px;
-  font-size: 12px;
-  outline: none;
 }
 
 .controls-row button {
@@ -115,19 +170,19 @@
 }
 
 .controls-row button:not(.secondary):disabled {
-  background: #334155;
-  color: #64748b;
+  background: var(--bg-hover);
+  color: var(--text-muted);
   cursor: not-allowed;
 }
 
 .controls-row button.secondary {
-  background: #1e293b;
-  color: #94a3b8;
-  border: 1px solid #334155;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
 }
 
 .controls-row button.secondary:hover {
-  background: #334155;
+  background: var(--bg-hover);
 }
 
 /* Error / Loading */
@@ -153,18 +208,11 @@
   50% { opacity: 0.5; }
 }
 
-/* Active path box */
-
-.active-path-box {
-  background: #1e293b;
-  border-radius: 8px;
-  padding: 12px;
-}
+/* Path boxes */
 
 .path-label-header {
   font-size: 11px;
   font-weight: 700;
-  color: #38bdf8;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 6px;
@@ -172,15 +220,13 @@
 
 .path-full-text {
   font-size: 12px;
-  color: #cbd5e1;
+  color: var(--text-path);
   line-height: 1.6;
 }
 
-/* Path boxes */
-
 .path-box {
-  background: #1e293b;
-  border: 2px solid #1e293b;
+  background: var(--bg-surface);
+  border: 2px solid var(--bg-surface);
   border-radius: 8px;
   padding: 12px;
   cursor: pointer;
@@ -192,5 +238,5 @@
 }
 
 .path-box:hover {
-  border-color: #334155;
+  border-color: var(--border);
 }

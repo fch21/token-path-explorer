@@ -23,7 +23,7 @@ let counter = 0;
 
 export const useTreeStore = create<TreeState>((set, get) => ({
   prompt: "",
-  model: "gpt-4.1-mini",
+  model: "gpt-5.4-nano",
   paths: {},
   pathOrder: [],
   activePath: null,
