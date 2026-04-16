@@ -16,8 +16,8 @@ interface GraphNode {
   wordIndex: number;
   x?: number;
   y?: number;
-  fx?: number | null;
-  fy?: number | null;
+  fx?: number;
+  fy?: number;
   branchY?: number;
 }
 
@@ -264,8 +264,6 @@ function App() {
 
       const yOffset = branchYMap.get(pathId) ?? 0;
       const color = PATH_COLORS[pathIdx % PATH_COLORS.length];
-
-      const WORD_SPACING = 100;
 
       addNode({
         id: "START", word: "START", probability: 1,
