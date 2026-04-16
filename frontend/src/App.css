@@ -54,6 +54,7 @@
 .app {
   display: flex;
   height: 100vh;
+  overflow: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: "Inter", system-ui, sans-serif;
