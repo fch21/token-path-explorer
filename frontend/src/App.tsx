@@ -48,6 +48,7 @@ function App() {
   const isDragging = useRef(false);
   const hoveredNodeRef = useRef<GraphNode | null>(null);
   const pointerDownPos = useRef<{ x: number; y: number } | null>(null);
+  const loadingNodeRef = useRef<string | null>(null);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
@@ -155,6 +156,11 @@ function App() {
     }
   }, [pathOrder.length]);
 
+  // Clear loading node when loading finishes
+  useEffect(() => {
+    if (!isLoading) loadingNodeRef.current = null;
+  }, [isLoading]);
+
   // Native canvas click — bypasses library's broken onNodeClick
   useEffect(() => {
     const canvas = containerRef.current?.querySelector("canvas");
@@ -175,6 +181,7 @@ function App() {
       const node = hoveredNodeRef.current;
       if (!node || node.isChosen || node.isStart || node.isEnd) return;
       if (useTreeStore.getState().isLoading) return;
+      loadingNodeRef.current = node.id;
       branchAt(node.pathId, node.wordIndex, node.word);
     };
 
@@ -416,6 +423,17 @@ function App() {
         ctx.font = `bold ${probFontSize}px Inter, system-ui`;
         ctx.fillStyle = probabilityToColor(node.probability);
         ctx.fillText(probText, x, y + (radius * 0.35));
+      }
+
+      // Loading spinner on clicked alternative
+      if (loadingNodeRef.current === node.id) {
+        const angle = (Date.now() / 300) % (2 * Math.PI);
+        ctx.beginPath();
+        ctx.arc(x, y, radius + 4, angle, angle + Math.PI * 1.2);
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.stroke();
       }
 
       ctx.globalAlpha = 1;
